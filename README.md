@@ -6,19 +6,23 @@ Repositorio base de juegos y simuladores interactivos de Matemática para uso en
 
 ## Estructura del proyecto
 
-- `index.html`: portada y menú principal de los cuatro juegos.
+- `index.html`: portada y menú principal de los seis juegos.
 - `juegos/operatoria.html`: Operatoria combinada.
-- `juegos/prismas.html`: Prismas y redes.
+- `juegos/prismas.html`: Prismas y redes, modo Práctica.
+- `juegos/prismas-evaluacion.html`: Prismas y redes, modo Evaluación.
 - `juegos/despeja.html`: Despeja la X.
 - `juegos/sistemas.html`: Sistemas de ecuaciones.
+- `juegos/evolucion-circular.html`: Evolución Circular (círculo y circunferencia).
+- `juegos/pitagorazo.html`: Pitagorazo (teorema de Pitágoras).
+- `pruebas/`: zona abierta de juegos en construcción (Homotecia en movimiento y Pirámide de operatorias). Pueden fallar o cambiar.
 - `laboratorio-matematico.html`: copia de la portada para conservar enlaces compartidos anteriormente.
 
-Los cuatro juegos funcionan en archivos HTML independientes. La portada los abre dentro de la misma página mediante `iframe`, sin modificar su interfaz. Para utilizarlos sin conexión, es necesario conservar los archivos correspondientes en el dispositivo.
+Cada juego funciona en un archivo HTML independiente. La portada los abre dentro de la misma página mediante `iframe`, sin modificar su interfaz. Para utilizarlos sin conexión, es necesario conservar los archivos correspondientes en el dispositivo.
 
 ## Privacidad
 
-Los juegos no solicitan nombres ni envían respuestas a un servidor propio. Los resultados o contadores se mantienen durante la sesión de uso. GitHub Pages, como proveedor de alojamiento, puede registrar datos técnicos de las visitas.
+Los juegos no solicitan nombres ni envían respuestas a un servidor propio. Los resultados o contadores se guardan solo en el mismo dispositivo. GitHub Pages, como proveedor de alojamiento, puede registrar datos técnicos de las visitas.
 
 ## Actualizaciones
 
-Para modificar un juego, se edita únicamente su archivo dentro de `juegos/`. Para añadir otro, se incorpora el HTML y una tarjeta enlazada en la portada. GitHub conserva el historial de versiones para poder revertir cambios.
+Para modificar un juego, se edita únicamente su archivo dentro de `juegos/`. Para añadir otro, se incorpora el HTML y una tarjeta enlazada en la portada (y en `laboratorio-matematico.html`). Los prototipos van primero en `pruebas/` y, cuando están listos, se mueven a `juegos/`. GitHub conserva el historial de versiones para poder revertir cambios.
