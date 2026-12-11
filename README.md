@@ -6,7 +6,7 @@ Repositorio base de juegos y simuladores interactivos de Matemática para uso en
 
 ## Estructura del proyecto
 
-- `index.html`: portada y menú principal de los seis juegos.
+- `index.html`: portada y menú principal de los seis juegos, con filtro por curso (`?curso=7`, `8`, `1M`, `2M`) y una dirección por juego (por ejemplo `#despeja`).
 - `juegos/operatoria.html`: Operatoria combinada.
 - `juegos/prismas.html`: Prismas y redes, modo Práctica.
 - `juegos/prismas-evaluacion.html`: Prismas y redes, modo Evaluación.
@@ -16,7 +16,8 @@ Repositorio base de juegos y simuladores interactivos de Matemática para uso en
 - `juegos/pitagorazo.html`: Pitagorazo (teorema de Pitágoras).
 - `pruebas/`: zona abierta de juegos en construcción (Homotecia en movimiento y Pirámide de operatorias). Pueden fallar o cambiar.
 - `laboratorio-matematico.html`: copia de la portada para conservar enlaces compartidos anteriormente.
-- `portada-nueva.html`: propuesta de portada en prueba, con filtro por curso, etiquetas de nivel y eje, y una dirección por juego (`#despeja`, `?curso=8`). Cuando se apruebe, reemplaza a `index.html` y a `laboratorio-matematico.html`.
+- `portada-nueva.html`: copia de la portada actual, para que funcione el enlace de prueba compartido el 11-12-2026.
+- `portada-anterior.html`: respaldo de la portada usada hasta el 11-12-2026, sin filtro por curso.
 
 Cada juego funciona en un archivo HTML independiente. La portada los abre dentro de la misma página mediante `iframe`, sin modificar su interfaz. Para utilizarlos sin conexión, es necesario conservar los archivos correspondientes en el dispositivo.
 
