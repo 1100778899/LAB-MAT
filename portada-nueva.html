@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102c27"><title>Laboratorio Matemático | Juegos</title>
+<style>
+:root{--bg:#eef5f1;--card:#fff;--ink:#182e28;--muted:#5e746c;--teal:#136e5d;--lt:#e2f4eb;--border:#cadfd5;--navy:#102e29;--green:#6ad9a5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0%,#d3efe5,transparent 38%),var(--bg)}button{font-family:inherit;cursor:pointer}button:focus-visible{outline:3px solid #dc9d32;outline-offset:3px}
+main{max-width:1060px;margin:auto;padding:22px 18px 52px}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 5px}.top{background:var(--navy);color:#f3fbf7;border-radius:22px;padding:30px 30px 28px;margin-bottom:25px;position:relative;overflow:hidden}.top:after{content:'×  ÷  +  −';position:absolute;right:-15px;bottom:-26px;opacity:.12;color:white;font-size:86px;font-family:Georgia,serif;transform:rotate(-12deg)}.top h1{margin:0;font-weight:840;letter-spacing:-1.2px;font-size:clamp(27px,4.5vw,39px)}.top p{max-width:580px;color:#c6e4d9;font-size:15px;margin:8px 0 0}.pill{display:inline-block;margin-top:18px;background:#214d41;color:#c8f7e4;border:1px solid #377360;border-radius:100px;font-size:12px;font-weight:700;padding:8px 12px}
+h2{font-size:20px;letter-spacing:-.35px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin:0 0 19px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:22px;box-shadow:0 8px 25px #18392d0b;display:flex;flex-direction:column;min-height:238px}.icon{width:54px;height:54px;border-radius:14px;background:#e7f5ef;display:grid;place-items:center;font-size:28px;margin-bottom:13px}.card h3{font-size:20px;letter-spacing:-.4px;margin:0 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.48;margin:0 0 13px}.card .meta{color:#166d5b;font-size:12px;font-weight:780;margin-top:auto;margin-bottom:15px}.open{width:100%;min-height:44px;border:0;border-radius:11px;background:var(--teal);color:white;font-weight:800;font-size:15px}.open:hover{background:#105848}.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:23px}
+#player{display:none;min-height:100vh;min-height:100dvh;background:#eef5f1}#gamebar{height:64px;display:flex;align-items:center;gap:13px;padding:8px 16px;position:sticky;top:0;z-index:5;background:var(--navy);color:white;box-shadow:0 4px 14px #08211924}#back{font-size:14px;font-weight:750;color:white;background:#245246;border:1px solid #4a8a78;border-radius:10px;min-height:42px;padding:9px 13px}#gametitle{font-weight:800;font-size:clamp(15px,2.3vw,19px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#direct{margin-left:auto;color:#cdf3e3;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}.game-frame{display:none;width:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);border:0;background:#eef2f0}.game-frame.active{display:block}body.playing{background:#eef2f0}body.playing main{display:none}body.playing #player{display:block}
+@media(max-width:650px){main{padding:13px 12px 36px}.top{padding:25px 20px}.cards{grid-template-columns:1fr;gap:11px}.card{min-height:unset;padding:17px;display:grid;grid-template-columns:53px 1fr;column-gap:13px;align-items:start}.card .icon{grid-row:1/4;grid-column:1;margin:0}.card h3,.card p,.card .meta,.card button{grid-column:2}.card h3{font-size:18px}.card p{font-size:13px;margin-bottom:7px}.card .meta{margin:0 0 11px}.card button{width:100%}#gamebar{height:58px;padding:7px 10px;gap:10px}#back{padding:8px 10px;min-height:39px} .game-frame{height:calc(100vh - 58px);height:calc(100dvh - 58px)}}
+
+/* Filtro por curso y etiquetas de nivel. */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{min-height:40px;padding:8px 14px;border-radius:100px;border:1px solid var(--border);background:white;color:var(--ink);font-weight:750;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:white}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:100px;background:var(--lt);color:#125e4c}
+.tag.area{background:#f1f4f2;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px}
+.nojs a{display:block;padding:10px 0;color:var(--teal);font-weight:800}
+@media(max-width:650px){.card .tags{grid-column:2;margin-bottom:6px}.chip{flex:1 1 auto;padding:8px 10px}#direct{font-size:11px}}
+
+/* Selector de modalidades de Prismas; no altera el interior de los juegos. */
+#prismas-mode-picker{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+#prismas-mode-picker h2{font-size:clamp(23px,4vw,32px);margin:3px 0 8px}
+.mode-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.mode-choice{border:1px solid var(--border);border-radius:17px;background:white;color:var(--ink);padding:21px 17px;min-height:170px;text-align:left;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 25px #18392d0b;transition:border-color .15s,transform .15s}
+.mode-choice:hover{border-color:var(--teal);transform:translateY(-2px)}
+.mode-choice strong{font-size:19px}
+.mode-choice span{font-size:13px;line-height:1.5;color:var(--muted)}
+.mode-choice em{font-size:12px;color:var(--teal);font-style:normal;font-weight:800;margin-top:auto}
+#prismas-mode-picker[hidden]{display:none!important}
+@media(max-width:650px){#prismas-mode-picker{padding:20px 12px 32px}.mode-choices{grid-template-columns:1fr;gap:10px;margin-top:16px}.mode-choice{min-height:112px;padding:16px;gap:5px}.mode-choice strong{font-size:18px}}
+
+/* Acceso diferenciado a prototipos; no afecta los juegos publicados. */
+.beta-zone{margin-top:28px;padding:19px 20px;background:#f9fcfa;border:1px dashed #9ec7b7;border-radius:17px}
+.beta-zone h2{font-size:17px;margin:0 0 7px}.beta-zone p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 11px}
+.beta-open{display:inline-block;padding:10px 14px;border-radius:10px;background:#e0f1e9;color:#125e4c;font-weight:850;font-size:13px;text-decoration:none;border:1px solid #b8dacc}
+.beta-open:hover{background:#d3e9df}
+@media(max-width:650px){.beta-zone{margin-top:20px;padding:15px}}
+</style></head><body>
+<main id="home">
+<section class="top"><div class="eyebrow" style="color:#90dfc4">Exploración matemática</div><h1>Laboratorio Matemático</h1><p>Elige un juego, experimenta y revisa tus procedimientos. Puedes cambiar de actividad cuando quieras.</p><span class="pill" id="pill">6 juegos · Acceso libre · No pide datos</span></section>
+<h2>Elige tu juego</h2><p class="sub">Elige tu curso para ver primero tus juegos. Todos están disponibles: sigue las indicaciones de tu profesor o explora libremente.</p>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por curso"></div>
+<div class="cards" id="cards"></div>
+<noscript><div class="nojs"><p class="sub">Tu navegador no ejecuta JavaScript. Abre los juegos directamente:</p><a href="juegos/operatoria.html">Operatoria combinada</a><a href="juegos/prismas.html">Prismas y redes · Práctica</a><a href="juegos/prismas-evaluacion.html">Prismas y redes · Evaluación</a><a href="juegos/despeja.html">Despeja la X</a><a href="juegos/sistemas.html">Sistemas de ecuaciones</a><a href="juegos/evolucion-circular.html">Evolución Circular</a><a href="juegos/pitagorazo.html">Pitagorazo</a></div></noscript>
+<section class="beta-zone" aria-labelledby="beta-heading"><h2 id="beta-heading">🧪 En construcción</h2><p>Aquí probamos juegos que todavía estamos desarrollando. Son versiones en prueba: pueden fallar o cambiar.</p><a class="beta-open" href="pruebas/">Entrar al laboratorio de pruebas</a></section>
+<p class="foot">Este laboratorio funciona en el dispositivo. No envía nombres ni resultados a un servidor.</p>
+</main>
+<section id="player" aria-label="Juego seleccionado"><div id="gamebar"><button type="button" id="back">← Juegos</button><span id="gametitle"></span><a id="direct" href="#" target="_blank" rel="noopener">Abrir aparte ↗</a></div><section id="prismas-mode-picker" aria-label="Modalidades de Prismas y redes" hidden>
+<div class="eyebrow">Geometría · Prismas y redes</div><h2>¿Cómo quieres jugar?</h2>
+<p class="sub">Selecciona el modo para trabajar con los seis prismas regulares.</p>
+<div class="mode-choices">
+<button type="button" class="mode-choice" data-mode="prismas-practica"><strong>✏️ Práctica</strong><span>Ejercicios libres, respuestas y desarrollos paso a paso. Sin registro de evaluación.</span><em>Practicar sin nota</em></button>
+<button type="button" class="mode-choice" data-mode="prismas-evaluacion"><strong>📋 Evaluación</strong><span>Trabajo individual o grupal, cuatro cálculos por persona y guardado automático.</span><em>Comenzar o continuar</em></button>
+</div></section><div id="frames"></div></section>
+<script>
+const DATA=[{"id":"operatoria","title":"Operatoria combinada","desc":"Practica cálculos con enteros, fracciones y decimales, en modo libre o selección múltiple.","meta":"5 bloques · Niveles 0–8 · Aciertos","emoji":"🧮","cursos":["7"],"area":"Números"},{"id":"prismas","title":"Prismas y redes","desc":"Elige Práctica o Evaluación. Gira prismas y explora sus redes.","meta":"Prismas regulares · Práctica y Evaluación","emoji":"📦","cursos":["8"],"area":"Geometría"},{"id":"despeja","title":"Despeja la X","desc":"Transforma ambos miembros de una ecuación, deshaz pasos y resuelve desafíos.","meta":"36 niveles · Estrellas acumuladas","emoji":"⚖️","cursos":["7","8"],"area":"Álgebra"},{"id":"sistemas","title":"Sistemas de ecuaciones","desc":"Combina ecuaciones mediante reducción y descubre soluciones paso a paso.","meta":"5 niveles","emoji":"🔢","cursos":["1M","2M"],"area":"Álgebra"},{"id":"evolucion-circular","title":"Evolución Circular","desc":"Reconoce los elementos del círculo, descubre sus relaciones y calcula radio, diámetro, perímetro y área.","meta":"3 evoluciones · 5 aciertos para avanzar","emoji":"🟢","cursos":["7"],"area":"Geometría"},{"id":"pitagorazo","title":"Pitagorazo","desc":"Reconoce la relación de Pitágoras, comprueba medidas y encuentra catetos o hipotenusas.","meta":"3 juegos · Relaciones, comprobación y cálculos","emoji":"📐","cursos":["8","1M"],"area":"Geometría"}];
+const CURSOS=[["7","7.º básico"],["8","8.º básico"],["1M","1.º medio"],["2M","2.º medio"],["3M","3.º medio"]];
+const GAMES={"operatoria":"juegos/operatoria.html","prismas-practica":"juegos/prismas.html?v=3e6631ace67f","prismas-evaluacion":"juegos/prismas-evaluacion.html?v=c3a5bfd921ca","despeja":"juegos/despeja.html?v=20261110","sistemas":"juegos/sistemas.html","evolucion-circular":"juegos/evolucion-circular.html?v=6d1ffce1","pitagorazo":"juegos/pitagorazo.html?v=20261117"};
+const $=id=>document.getElementById(id);
+const cards=$('cards');const frames=$('frames');const chips=$('chips');
+const cursoNombre=code=>{const c=CURSOS.find(x=>x[0]===code);return c?c[1]:code};
+$('pill').textContent=DATA.length+' juegos · Acceso libre · No pide datos';
+for(const game of DATA){const card=document.createElement('article');card.className='card';card.dataset.cursos=game.cursos.join(' ');const icon=document.createElement('div');icon.className='icon';icon.textContent=game.emoji;const title=document.createElement('h3');title.textContent=game.title;const tags=document.createElement('div');tags.className='tags';for(const c of game.cursos){const t=document.createElement('span');t.className='tag';t.textContent=cursoNombre(c);tags.appendChild(t)}const area=document.createElement('span');area.className='tag area';area.textContent=game.area;tags.appendChild(area);const desc=document.createElement('p');desc.textContent=game.desc;const meta=document.createElement('div');meta.className='meta';meta.textContent=game.meta;const btn=document.createElement('button');btn.className='open';btn.type='button';btn.textContent='Jugar';btn.addEventListener('click',()=>go(game.id));card.append(icon,title,tags,desc,meta,btn);cards.appendChild(card)}
+const empty=document.createElement('p');empty.className='empty';empty.textContent='Todavía no hay juegos para este curso.';empty.hidden=true;cards.after(empty);
+/* Filtro por curso: se recuerda solo en este dispositivo; ?curso=8 en el enlace lo elige directamente. */
+let filtro='todos';
+function leer(){try{return localStorage.getItem('labmat-curso')}catch(e){return null}}
+function guardar(v){try{localStorage.setItem('labmat-curso',v)}catch(e){}}
+const usados=CURSOS.filter(c=>DATA.some(g=>g.cursos.indexOf(c[0])>=0));
+const opciones=[['todos','Todos']].concat(usados);
+const validos=opciones.map(o=>o[0]);
+for(const op of opciones){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.curso=op[0];b.textContent=op[1];b.addEventListener('click',()=>{filtrar(op[0]);guardar(op[0])});chips.appendChild(b)}
+function filtrar(v){filtro=validos.indexOf(v)>=0?v:'todos';let n=0;for(const card of cards.children){const ver=filtro==='todos'||card.dataset.cursos.split(' ').indexOf(filtro)>=0;card.hidden=!ver;card.style.display=ver?'':'none';if(ver)n++}empty.hidden=n>0;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.curso===filtro?'true':'false')}
+const enlace=new URLSearchParams(location.search).get('curso');
+filtrar(enlace||leer()||'todos');
+const cache={};
+const picker=$('prismas-mode-picker');
+const modeNames={'prismas-practica':'Práctica','prismas-evaluacion':'Evaluación'};
+let currentView='home';
+function showModes(){
+  for(const frame of Object.values(cache))frame.classList.remove('active');
+  picker.hidden=false;currentView='prismas';
+  $('gametitle').textContent='Prismas y redes';
+  $('back').textContent='← Juegos';
+  $('direct').hidden=true;
+  document.body.classList.add('playing');window.scrollTo(0,0);
+}
+function openGame(id){
+  if(id==='prismas'){showModes();return}
+  picker.hidden=true;
+  let frame=cache[id];
+  if((id==='prismas-practica'||id==='despeja')&&frame){
+    frame.remove();delete cache[id];frame=null;
+  }
+  if(!frame){
+    frame=document.createElement('iframe');frame.className='game-frame';
+    frame.title=modeNames[id]?'Prismas y redes · '+modeNames[id]:DATA.find(x=>x.id===id).title;
+    frame.setAttribute('loading','eager');
+    frame.src=(id.startsWith('prismas-')||id==='despeja')?GAMES[id]+'&recarga='+Date.now():GAMES[id];
+    frames.appendChild(frame);cache[id]=frame;
+  }
+  for(const other of Object.values(cache))other.classList.remove('active');
+  frame.classList.add('active');currentView=id;
+  $('gametitle').textContent=modeNames[id]?'Prismas · '+modeNames[id]:DATA.find(x=>x.id===id).title;
+  $('back').textContent=modeNames[id]?'← Modos':'← Juegos';
+  $('direct').href=GAMES[id];$('direct').hidden=false;
+  document.body.classList.add('playing');window.scrollTo(0,0);
+}
+function showHome(){
+  currentView='home';picker.hidden=true;
+  for(const frame of Object.values(cache))frame.classList.remove('active');
+  document.body.classList.remove('playing');window.scrollTo(0,0);
+}
+/* Cada juego tiene su dirección (#despeja, #prismas...). Así el botón Atrás del celular vuelve al menú y se puede compartir un juego. */
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const target=(id==='prismas'||GAMES[id])?id:'home';
+  if(target===currentView)return;
+  if(target==='home')showHome();else openGame(target);
+}
+function go(id){history.pushState({labmat:true},'','#'+id);route()}
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.mode)));
+$('back').addEventListener('click',()=>{
+  if(history.state&&history.state.labmat){history.back();return}
+  const parent=modeNames[currentView]?'#prismas':location.pathname+location.search;
+  history.replaceState(null,'',parent);route();
+});
+window.addEventListener('popstate',route);
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>

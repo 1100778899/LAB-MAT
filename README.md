@@ -16,6 +16,7 @@ Repositorio base de juegos y simuladores interactivos de Matemática para uso en
 - `juegos/pitagorazo.html`: Pitagorazo (teorema de Pitágoras).
 - `pruebas/`: zona abierta de juegos en construcción (Homotecia en movimiento y Pirámide de operatorias). Pueden fallar o cambiar.
 - `laboratorio-matematico.html`: copia de la portada para conservar enlaces compartidos anteriormente.
+- `portada-nueva.html`: propuesta de portada en prueba, con filtro por curso, etiquetas de nivel y eje, y una dirección por juego (`#despeja`, `?curso=8`). Cuando se apruebe, reemplaza a `index.html` y a `laboratorio-matematico.html`.
 
 Cada juego funciona en un archivo HTML independiente. La portada los abre dentro de la misma página mediante `iframe`, sin modificar su interfaz. Para utilizarlos sin conexión, es necesario conservar los archivos correspondientes en el dispositivo.
 
